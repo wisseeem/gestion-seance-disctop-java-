@@ -1,4 +1,4 @@
-package com.wissem.scgestion.controller.back;
+package com.wissem.scgestion.controllers.back;
 
 import com.wissem.scgestion.model.Cour;
 import com.wissem.scgestion.services.CourService;

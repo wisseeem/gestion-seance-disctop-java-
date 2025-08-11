@@ -1,34 +1,250 @@
-.sidebar{
-    -fx-background-color: #2262C6;
+/* Variables de couleurs pour une cohérence visuelle */
+.root {
+    -fx-main-color: #2262C6;
+    -fx-main-dark-color: #1a4c9e;
+    -fx-main-light-color: #a2bee8;
+    -fx-accent-color: #4f85db;
+    -fx-text-color: #333333;
+    -fx-background-light: #FEFFFD;
+    -fx-hover-color: #e6f0ff;
+    -fx-border-light: #F1F2F7;
+}
+
+/* Sidebar responsive */
+.sidebar {
+    -fx-background-color: -fx-main-color;
     -fx-background-radius: 0px 50px 0px 0px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);
+    /* Taille responsive */
+    -fx-min-width: 200px;
+    -fx-pref-width: 18%;
+    -fx-max-width: 280px;
 }
-.labbtn{
-    -fx-text-fill: #2262C6;
-    -fx-background-color: #FEFFFD;
+
+.labbtn {
+    -fx-text-fill: -fx-main-color;
+    -fx-background-color: -fx-background-light;
     -fx-background-radius: 50px;
-}
-.sidebar-btn{
-    -fx-background-color: transparent;
-}
-.sidebar-btn-text{
-    -fx-text-fill: #A2BEE8;
-}
-.sidebar-btn:hover .sidebar-btn-text{
-    -fx-text-fill: #7AA2E7;
-}
-.course-card {
-    -fx-border-radius: 0px 50px 0px 0px;
-    -fx-border-color: #F1F2F7;
-    -fx-background-color: transparent;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 0);
     -fx-cursor: hand;
+    /* Responsive width */
+    -fx-min-width: 160px;
+    -fx-pref-width: 85%;
 }
-.nav-item {
-    -fx-padding: 6 10;
-    -fx-font-family: 'Cambria';
+
+.labbtn:hover {
+    -fx-background-color: #F0F0F0;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 8, 0, 0, 0);
+}
+
+.labbtn .label {
     -fx-font-size: 14px;
-    -fx-cursor: hand;
+    -fx-text-fill: -fx-main-color;
+    -fx-font-weight: bold;
 }
-.nav-item:hover {
-    -fx-text-fill: #1c4a98;
-    -fx-underline: true;
+
+.sidebar-btn {
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+    -fx-min-width: 160px;
+    -fx-pref-width: 85%;
+    -fx-padding: 8px 5px;
+}
+
+.sidebar-btn-text {
+    -fx-text-fill: -fx-main-light-color;
+    -fx-font-size: 14px;
+}
+
+.sidebar-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+    -fx-background-radius: 5px;
+}
+
+.sidebar-btn:hover .sidebar-btn-text {
+    -fx-text-fill: white;
+}
+
+/* Conteneur principal responsive */
+.main-container {
+    -fx-background-color: white;
+    -fx-min-width: 400px;
+}
+
+/* Cartes de cours responsive */
+.course-card {
+    -fx-border-radius: 0px 30px 0px 0px;
+    -fx-border-color: -fx-border-light;
+    -fx-background-color: white;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 0);
+
+    /* Dimensions de base pour la carte */
+    -fx-min-width: 180px;
+    -fx-pref-width: 190px;
+    -fx-max-width: 220px;
+    -fx-min-height: 140px;
+    -fx-pref-height: 140px;
+}
+
+.course-card:hover {
+    -fx-background-color: -fx-hover-color;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);
+    -fx-border-color: -fx-accent-color;
+}
+
+.course-card .title-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-main-color;
+    -fx-wrap-text: true;
+}
+
+.course-card .description-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #555555;
+    -fx-wrap-text: true;
+}
+
+.course-card .duration-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #777777;
+}
+
+/* Barre de recherche améliorée */
+.search-box {
+    -fx-background-color: white;
+    -fx-background-radius: 50px;
+    -fx-border-radius: 50px;
+    -fx-border-color: #AEB2C3;
+    -fx-alignment: center-left;
+    -fx-min-width: 200px;
+    -fx-pref-width: 250px;
+}
+
+.search-field {
+    -fx-background-color: transparent;
+    -fx-padding: 5px 15px;
+    -fx-font-size: 13px;
+}
+
+.search-field:focused {
+    -fx-prompt-text-fill: #AAAAAA;
+}
+
+.search-box:focused-within {
+    -fx-border-color: -fx-main-color;
+    -fx-effect: dropshadow(three-pass-box, rgba(34,98,198,0.2), 8, 0, 0, 0);
+}
+
+.search-icon {
+    -fx-fill: #AEB2C3;
+}
+
+/* Style pour les éléments de la liste de cours */
+.course-list-item {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent -fx-border-light transparent;
+    -fx-padding: 10px;
+    -fx-cursor: hand;
+    -fx-min-height: 50px;
+}
+
+.course-list-item:hover {
+    -fx-background-color: -fx-hover-color;
+}
+
+.course-list-item .title-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #444444;
+}
+
+.course-list-item .info-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #777777;
+}
+
+/* Titres de section */
+.section-title {
+    -fx-text-fill: -fx-main-color;
+    -fx-font-family: "Berlin Sans FB";
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.section-subtitle {
+    -fx-text-fill: #545352;
+    -fx-font-family: "Berlin Sans FB";
+    -fx-font-size: 14px;
+    -fx-padding: 5px 0px;
+}
+
+/* Message de résultats vides */
+.no-results {
+    -fx-text-fill: #666666;
+    -fx-font-style: italic;
+    -fx-alignment: center;
+    -fx-padding: 20px;
+    -fx-font-size: 14px;
+}
+
+/* ScrollPane transparent */
+.transparent-scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.transparent-scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.transparent-scroll-pane > .scroll-bar:vertical,
+.transparent-scroll-pane > .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+
+/* Responsive pour différents écrans */
+@media screen and (max-width: 800px) {
+    .sidebar {
+        -fx-pref-width: 180px;
+    }
+
+    .labbtn {
+        -fx-pref-width: 150px;
+    }
+
+    .section-title {
+        -fx-font-size: 20px;
+    }
+
+    .search-box {
+        -fx-pref-width: 200px;
+    }
+
+    .course-card {
+        -fx-pref-width: 170px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .sidebar {
+        -fx-pref-width: 150px;
+    }
+
+    .labbtn {
+        -fx-pref-width: 120px;
+    }
+
+    .section-title {
+        -fx-font-size: 18px;
+    }
+
+    .search-box {
+        -fx-pref-width: 150px;
+    }
+
+    .course-card {
+        -fx-pref-width: 150px;
+    }
 }

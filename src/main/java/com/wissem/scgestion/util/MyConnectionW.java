@@ -2,7 +2,7 @@ package com.wissem.scgestion.util;
 
 import java.sql.*;
 
-public class MyConnection {
+public class MyConnectionW {
     private static final String URL = "jdbc:mysql://localhost:3306/edunova";
     private static final String USER = "root";
     private static final String PASSWORD = "";

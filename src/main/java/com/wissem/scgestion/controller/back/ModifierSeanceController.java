@@ -1,4 +1,4 @@
-package com.wissem.scgestion.controller.back;
+package com.wissem.scgestion.controllers.back;
 
 import com.wissem.scgestion.model.Seance;
 import com.wissem.scgestion.services.SeanceService;
@@ -13,7 +13,6 @@ import javafx.stage.Stage;
 
 import java.sql.Date;
 import java.time.LocalDate;
-import java.time.ZoneId;
 
 public class ModifierSeanceController {
 

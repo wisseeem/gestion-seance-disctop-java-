@@ -2,25 +2,29 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.effect.DropShadow?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="580.0" prefWidth="981.0" stylesheets="@stylesheet.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.wissem.scgestion.controller.front.ListeSeanceController">
-    <children>
-
+<BorderPane prefHeight="600.0" prefWidth="1000.0" stylesheets="@stylesheet.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.wissem.scgestion.controllers.front.ListeSeanceController">
+    <top>
         <!-- Navbar -->
-        <HBox alignment="CENTER_LEFT" layoutX="0.0" layoutY="0.0" prefHeight="60.0" prefWidth="981.0" spacing="20.0" style="-fx-background-color: #ffffff;" styleClass="navbar">
+        <HBox alignment="CENTER_LEFT" prefHeight="60.0" spacing="20.0" style="-fx-background-color: #ffffff;" styleClass="navbar">
+            <padding>
+                <Insets left="10.0" right="10.0" />
+            </padding>
             <children>
                 <!-- Logo -->
                 <ImageView fitHeight="44.0" fitWidth="51.0" pickOnBounds="true" preserveRatio="true">
                     <image>
-                        <Image url="@../images/logo.jpeg" />
+                        <Image url="@../imagesW/logo.jpeg" />
                     </image>
                 </ImageView>
 
@@ -44,67 +48,101 @@
                 <!-- Icons -->
                 <ImageView fitHeight="22.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
                     <image>
-                        <Image url="@../images/icons8_bell_24px.png" />
+                        <Image url="@../imagesW/icons8_bell_24px.png" />
                     </image>
                 </ImageView>
 
                 <ImageView fitHeight="22.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
                     <image>
-                        <Image url="@../images/icons8_help_32px.png" />
+                        <Image url="@../imagesW/icons8_help_32px.png" />
                     </image>
                 </ImageView>
 
                 <ImageView fitHeight="22.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
                     <image>
-                        <Image url="@../images/icons8_settings_26px.png" />
+                        <Image url="@../imagesW/icons8_settings_26px.png" />
                     </image>
                 </ImageView>
 
                 <ImageView fitHeight="22.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
                     <image>
-                        <Image url="@../images/icons8_slider_50px.png" />
+                        <Image url="@../imagesW/icons8_slider_50px.png" />
                     </image>
                 </ImageView>
             </children>
-            <padding>
-                <Insets left="10.0" right="10.0" />
-            </padding>
         </HBox>
+    </top>
 
-        <!-- Search Bar -->
-        <TextField layoutX="269.0" layoutY="237.0" opacity="0.5" prefHeight="30.0" prefWidth="222.0" promptText="recher une seance" style="-fx-background-color: transparent; -fx-border-radius: 50px; -fx-border-color: #AEB2C3;" text="chercher un cour">
-            <font>
-                <Font name="Berlin Sans FB" size="13.0" />
-            </font>
-            <effect>
-                <DropShadow color="#b9b6b6" />
-            </effect>
-        </TextField>
-      <Label alignment="CENTER" layoutX="51.0" layoutY="86.0" text="Cours detaille " textFill="#2262c6">
-         <font>
-            <Font name="Berlin Sans FB" size="24.0" />
-         </font>
-      </Label>
-      <VBox fx:id="tousleseance" layoutX="51.0" layoutY="275.0" prefHeight="313.0" prefWidth="873.0" />
-      <Label fx:id="nomcr" alignment="CENTER" layoutX="59.0" layoutY="134.0" text="Nom" textFill="#2262c6">
-         <font>
-            <Font name="Berlin Sans FB" size="24.0" />
-         </font>
-      </Label>
-      <Label fx:id="dureecr" alignment="CENTER" layoutX="59.0" layoutY="188.0" text="Duree" textFill="#2262c6">
-         <font>
-            <Font name="Berlin Sans FB" size="24.0" />
-         </font>
-      </Label>
-      <Label fx:id="descreptioncr" alignment="TOP_LEFT" layoutX="463.0" layoutY="134.0" prefHeight="86.0" prefWidth="501.0" text="Descreption" textFill="#2262c6">
-         <font>
-            <Font name="Berlin Sans FB" size="24.0" />
-         </font>
-      </Label>
-      <Label layoutX="51.0" layoutY="242.0" text="Seancs" textFill="#2262c6">
-         <font>
-            <Font name="Berlin Sans FB" size="24.0" />
-         </font>
-      </Label>
-    </children>
-</AnchorPane>
+    <center>
+        <VBox spacing="15.0">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+
+            <!-- Titre de la page -->
+            <Label styleClass="section-title" text="Cours détaillé">
+                <VBox.margin>
+                    <Insets bottom="10.0" />
+                </VBox.margin>
+            </Label>
+
+            <!-- Informations du cours -->
+            <HBox spacing="20.0">
+                <VBox spacing="10.0" HBox.hgrow="ALWAYS" prefWidth="400.0">
+                    <Label fx:id="nomcr" styleClass="section-title" text="Nom">
+                        <font>
+                            <Font name="Berlin Sans FB" size="24.0" />
+                        </font>
+                    </Label>
+                    <Label fx:id="dureecr" styleClass="section-subtitle" text="Durée">
+                        <font>
+                            <Font name="Berlin Sans FB" size="18.0" />
+                        </font>
+                    </Label>
+                </VBox>
+
+                <VBox spacing="10.0" HBox.hgrow="ALWAYS" prefWidth="400.0">
+                    <Label styleClass="section-subtitle" text="Description">
+                        <font>
+                            <Font name="Berlin Sans FB" size="18.0" />
+                        </font>
+                    </Label>
+                    <Label fx:id="descreptioncr" alignment="TOP_LEFT" wrapText="true" prefWidth="500.0">
+                        <font>
+                            <Font name="Berlin Sans FB" size="14.0" />
+                        </font>
+                    </Label>
+                </VBox>
+            </HBox>
+
+            <!-- Section des séances -->
+            <VBox spacing="10.0">
+                <HBox alignment="CENTER_LEFT" spacing="15.0">
+                    <Label styleClass="section-title" text="Séances">
+                        <font>
+                            <Font name="Berlin Sans FB" size="20.0" />
+                        </font>
+                    </Label>
+
+                    <!-- Barre de recherche fonctionnelle -->
+                    <HBox alignment="CENTER_LEFT" styleClass="search-box">
+                        <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true" styleClass="search-icon">
+                            <image>
+                                <Image url="@../imagesW/icons8_search_50px.png" />
+                            </image>
+                            <HBox.margin>
+                                <Insets left="10.0" />
+                            </HBox.margin>
+                        </ImageView>
+                        <TextField fx:id="searchField" promptText="Rechercher une séance" styleClass="search-field" onKeyReleased="#rechercher" HBox.hgrow="ALWAYS" />
+                    </HBox>
+                </HBox>
+
+                <!-- Liste des séances avec scroll -->
+                <ScrollPane fitToWidth="true" styleClass="transparent-scroll-pane" VBox.vgrow="ALWAYS" prefHeight="300.0">
+                    <VBox fx:id="tousleseance" spacing="5.0" />
+                </ScrollPane>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

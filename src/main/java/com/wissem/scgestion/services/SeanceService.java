@@ -1,18 +1,18 @@
 package com.wissem.scgestion.services;
 
 import com.wissem.scgestion.model.Seance;
-import com.wissem.scgestion.util.MyConnection;
+import com.wissem.scgestion.util.MyConnectionW;
 
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SeanceService implements Services<Seance> {
+public class SeanceService implements ServicesW<Seance> {
 
     @Override
     public void add(Seance seance) {
         String sql = "INSERT INTO seance (cour_id, date, professeur) VALUES (?, ?, ?)";
-        try (PreparedStatement stmt = MyConnection.getConnection().prepareStatement(sql)) {
+        try (PreparedStatement stmt = MyConnectionW.getConnection().prepareStatement(sql)) {
             stmt.setInt(1, seance.getCour_id());
             stmt.setDate(2, new java.sql.Date(seance.getDate().getTime()));
             stmt.setString(3, seance.getProfesseur());
@@ -27,7 +27,7 @@ public class SeanceService implements Services<Seance> {
     @Override
     public void delete(Seance seance) {
         String sql = "DELETE FROM seance WHERE id = ?";
-        try (PreparedStatement stmt = MyConnection.getConnection().prepareStatement(sql)) {
+        try (PreparedStatement stmt = MyConnectionW.getConnection().prepareStatement(sql)) {
             stmt.setInt(1, seance.getId());
             stmt.executeUpdate();
             System.out.println("Séance supprimée avec succès !");
@@ -39,7 +39,7 @@ public class SeanceService implements Services<Seance> {
     @Override
     public void update(Seance seance) {
         String sql = "UPDATE seance SET cour_id = ?, date = ?, professeur = ? WHERE id = ?";
-        try (PreparedStatement stmt = MyConnection.getConnection().prepareStatement(sql)) {
+        try (PreparedStatement stmt = MyConnectionW.getConnection().prepareStatement(sql)) {
             stmt.setInt(1, seance.getCour_id());
             stmt.setDate(2, new java.sql.Date(seance.getDate().getTime()));
             stmt.setString(3, seance.getProfesseur());
@@ -54,7 +54,7 @@ public class SeanceService implements Services<Seance> {
 
     public Seance findById(int id) {
         String sql = "SELECT * FROM seance WHERE id = ?";
-        try (PreparedStatement stmt = MyConnection.getConnection().prepareStatement(sql)) {
+        try (PreparedStatement stmt = MyConnectionW.getConnection().prepareStatement(sql)) {
             stmt.setInt(1, id);
             ResultSet rs = stmt.executeQuery();
             if (rs.next()) {
@@ -74,7 +74,7 @@ public class SeanceService implements Services<Seance> {
     public List<Seance> getAll() {
         List<Seance> seances = new ArrayList<>();
         String sql = "SELECT * FROM seance";
-        try (Statement stmt = MyConnection.getConnection().createStatement()) {
+        try (Statement stmt = MyConnectionW.getConnection().createStatement()) {
             ResultSet rs = stmt.executeQuery(sql);
             while (rs.next()) {
                 Seance seance = new Seance(
@@ -95,7 +95,7 @@ public class SeanceService implements Services<Seance> {
     public List<Seance> getAllByid(int cour_id) {
         List<Seance> seances = new ArrayList<>();
         String sql = "SELECT * FROM seance WHERE cour_id= ?";
-        try (PreparedStatement stmt = MyConnection.getConnection().prepareStatement(sql)) {
+        try (PreparedStatement stmt = MyConnectionW.getConnection().prepareStatement(sql)) {
             stmt.setInt(1, cour_id);
             ResultSet rs = stmt.executeQuery();
             while (rs.next()) {
